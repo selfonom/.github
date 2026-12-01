@@ -111,19 +111,11 @@ Your agent can expose authorized tools and capabilities to supported MCP clients
 Creating your own Self-Agent is designed to be simple.
 
 ```mermaid
-graph TD;
-    A["Create Selfonom Account"] --> B["Install GitHub App"];
-    B --> C["Authorize GitHub"];
-    C --> D["Create Self-Agent"];
-    D --> E["Create GitHub Repository"];
-    E --> F["Deploy Agent Workspace"];
-    F --> G["Provision Wallet and Vault"];
-    G --> H["Connect Self Intelligence"];
-    H --> I["Configure Permissions"];
-    I --> J["Self-Agent Ready"];
-    J --> K["Think and Research"];
-    K --> L["Execute Authorized Actions"];
-    L --> M["Monitor and Automate"];
+graph LR;
+    A["01 · CONNECT<br/>Create Selfonom Account<br/>Install GitHub App<br/>Authorize GitHub"] -->
+    B["02 · BUILD<br/>Create Self-Agent<br/>Create GitHub Repository<br/>Deploy Agent Workspace"] -->
+    C["03 · PREPARE<br/>Provision Wallet and Vault<br/>Connect Self Intelligence<br/>Configure Permissions"] -->
+    D["04 · OPERATE<br/>Self-Agent Ready<br/>Think and Research<br/>Execute Authorized Actions<br/>Monitor and Automate"];
 ```
 ---
 
