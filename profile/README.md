@@ -63,7 +63,7 @@ The lifecycle covers agent creation, identity association, workspace provisionin
 A Self-Agent is a personal AI agent associated with a user. It provides the identity and configuration layer through which the user interacts with Selfonom infrastructure.
 
 <p align="center">
-  <img src="../docs/assets/selfonom-agent.png" width="88%" alt="Selfonom personal AI agent"/>
+  <img src="../docs/assets/selfonom-agent.png" width="100%" alt="Selfonom personal AI agent"/>
 </p>
 
 Each agent maintains its own identity, configuration, runtime association, memory, available tools, and wallet associations.
