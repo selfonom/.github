@@ -24,233 +24,284 @@
 
 ## Overview
 
-Selfonom is an AI agent infrastructure designed to let users create and operate personal, self-autonomous AI agents with their own identity, dedicated GitHub repository, personal website, wallet infrastructure, and persistent runtime.
+Selfonom is an AI agent infrastructure that enables users to create and operate personal AI agents with their own identity, dedicated GitHub repository, workspace, memory, and persistent runtime.
 
-Each Self-Agent is associated with an independent GitHub-based workspace and a backend Agent Runtime. The runtime connects the agent to Self Intelligence, memory, tools, workflows, and supported onchain infrastructure.
+Each Self-Agent is associated with a GitHub-based workspace that provides a place to configure its identity, organize capabilities, manage knowledge, and maintain project files. A personal website can also be published through GitHub Pages.
 
-Selfonom brings together agent identity, development workspace, persistent execution, and wallet infrastructure in one environment. This gives each agent a foundation that can be configured, extended, and operated independently.
+The Selfonom infrastructure connects the agent workspace to Self Intelligence and the backend Agent Runtime, providing the foundation for instruction processing, tool execution, persistent context, workflows, and supported onchain operations.
 
----
+## Core Architecture
 
-## Architecture
+Selfonom is organized around five main components:
 
-Selfonom combines five interconnected components: Self-Agent, GitHub Workspace, Self Intelligence, Agent Runtime, and Self-Vault.
+| Component | Description |
+|---|---|
+| Self-Agent | Personal agent identity, configuration, and coordination |
+| GitHub Workspace | Dedicated repository and agent workspace |
+| Self Intelligence | Intelligence layer for understanding instructions and coordinating tasks |
+| Agent Runtime | Backend environment for agent execution |
+| Self-Vault | Wallet infrastructure for supported EVM and Solana operations |
 
-<p align="center">
-  <img src="../docs/assets/selfonom-architecture.png" width="100%" alt="Selfonom system architecture"/>
-</p>
-
-The architecture connects the agent's identity and workspace to a persistent runtime. Self Intelligence processes instructions and coordinates available capabilities, while Self-Vault provides wallet infrastructure for supported onchain operations.
-
----
-
-## How It Works
-
-A Self-Agent is created with its own identity and workspace, then connected to its runtime and available capabilities.
-
-<p align="center">
-  <img src="../docs/assets/selfonom-agent-lifecycle.png" width="100%" alt="Self-Agent creation and lifecycle"/>
-</p>
-
-After initialization, users interact with their agent through AI Chat. The runtime processes instructions, retrieves relevant context, coordinates available tools, and returns execution results.
-
-The lifecycle covers agent creation, identity association, workspace provisioning, runtime initialization, capability configuration, and ongoing operation.
-
----
+These components form the foundation of an independent agent environment that can be configured and extended through its own workspace.
 
 ## Self-Agent
 
-A Self-Agent is a personal AI agent associated with a user. It provides the identity and configuration layer through which the user interacts with Selfonom infrastructure.
+A Self-Agent is a personal AI agent associated with a user. It acts as the coordination layer between user instructions and the infrastructure responsible for execution.
 
-<p align="center">
-  <img src="../docs/assets/selfonom-agent.png" width="100%" alt="Selfonom personal AI agent"/>
-</p>
+Each agent is designed to maintain its own:
 
-Each agent maintains its own identity, configuration, runtime association, memory, available tools, and wallet associations.
+- Identity and configuration
+- GitHub repository and workspace
+- Runtime association
+- Memory and contextual information
+- Available tools and integrations
+- Wallet associations
+- Workflow and task configuration
 
-The Self-Agent acts as the coordination layer between user instructions and the infrastructure responsible for execution.
-
----
+The agent processes user instructions and coordinates operations through its available runtime capabilities.
 
 ## GitHub Workspace
 
 Each Self-Agent is designed around a dedicated GitHub repository under the user's GitHub account.
 
-<p align="center">
-  <img src="../docs/assets/selfonom-github-workspace.png" width="100%" alt="GitHub-native agent workspace"/>
-</p>
+The repository serves as the agent's workspace and provides a version-controlled environment for its configuration, skills, tools, documentation, and website source.
 
-The repository provides a persistent workspace for agent-related files, configuration, and its personal website. GitHub Pages can be used to publish the website directly from the repository.
+A workspace may contain directories and files such as:
 
-GitHub Pages serves static website content. It is not the backend execution environment for the agent.
+```text
+agent-repository/
+├── agent.yml
+├── SOUL.md
+├── context.md
+├── memory/
+├── skills/
+├── tools/
+├── workflows/
+├── knowledge/
+├── website/
+└── README.md
+```
 
----
+The exact structure depends on the agent configuration and enabled capabilities.
 
-## Agent Runtime
+### Workspace Capabilities
 
-The Agent Runtime is the backend environment responsible for keeping the agent operational beyond an individual chat session.
+- Version-controlled agent configuration
+- Organized skills and tool definitions
+- Persistent project documentation
+- Structured knowledge files
+- Website source management
+- Git-based change history
 
-<p align="center">
-  <img src="../docs/assets/selfonom-agent-runtime.png" width="100%" alt="Selfonom persistent agent runtime"/>
-</p>
+GitHub Pages can be used to publish the agent's public website from its repository.
 
-It coordinates incoming instructions, agent context, task execution, available tools, and interactions with connected infrastructure.
-
-The runtime is designed to support persistent agent state, asynchronous execution, and independent agent environments. It separates request handling, reasoning, execution, and result delivery.
-
----
+The repository is the workspace layer. Backend execution and private operational data remain separate from public repository content.
 
 ## Self Intelligence
 
-Self Intelligence provides the reasoning and instruction interpretation layer of a Self-Agent.
+Self Intelligence is the intelligence layer responsible for interpreting instructions and coordinating agent behavior.
 
-<p align="center">
-  <img src="../docs/assets/selfonom-intelligence.png" width="100%" alt="Self Intelligence reasoning architecture"/>
-</p>
+Its responsibilities include:
 
-It processes user requests in the context of the agent's identity, available memory, workspace information, and connected capabilities.
+- Understanding user instructions
+- Interpreting agent identity and configuration
+- Working with available context and knowledge
+- Planning multi-step tasks
+- Selecting relevant tools
+- Coordinating execution
+- Producing responses and execution results
 
-Its responsibilities include natural-language instruction interpretation, context-aware reasoning, task planning, tool selection, multi-step workflow coordination, and execution result interpretation.
+The capabilities available to an agent depend on its configuration and connected infrastructure.
 
-Self Intelligence operates within the capabilities and permissions available to the agent. It does not independently grant access to restricted resources.
+## Agent Runtime
 
----
+The Agent Runtime is the backend execution environment responsible for running agent operations beyond the static GitHub workspace.
 
-## Memory & Context
+It connects the agent's configuration and intelligence layer to the services required for execution.
 
-Memory provides the context required for an agent to retain useful information across interactions.
+Runtime responsibilities include:
 
-<p align="center">
-  <img src="../docs/assets/selfonom-memory.png" width="100%" alt="Self-Agent memory and context system"/>
-</p>
+- Processing agent tasks
+- Coordinating tool execution
+- Managing execution state
+- Handling workflows
+- Maintaining persistent context
+- Communicating with supported services
+- Managing execution results and activity
 
-The architecture is designed to separate persistent information from temporary execution context, including agent identity, user context, stored knowledge, conversation context, and ongoing task information.
+The runtime is separate from the public GitHub Pages website. A static website does not execute private backend operations.
 
-Memory retrieval should be scoped to the agent and its authorized owner. Information belonging to one agent must not be exposed to another agent.
+## Memory and Knowledge
 
----
+Memory provides a way for an agent to retain relevant context across interactions and execution sessions.
+
+Knowledge provides an organized structure for information that an agent can reference when working on tasks.
+
+| Layer | Purpose |
+|---|---|
+| Memory | Retain relevant context across sessions |
+| Knowledge | Organize reference material and structured information |
+| Context | Provide information relevant to the current task |
+| Activity | Record agent operations |
+
+Together, these layers are intended to support continuity and contextual reasoning.
 
 ## Self-Vault
 
-Self-Vault provides dedicated wallet infrastructure for supported blockchain operations.
+Self-Vault is the wallet infrastructure associated with a Self-Agent.
 
-<p align="center">
-  <img src="../docs/assets/selfonom-self-vault.png" width="100%" alt="Self-Vault wallet architecture"/>
-</p>
+It is designed to support separate wallet identities for EVM-compatible networks and Solana.
 
-The architecture separates EVM and Solana wallet identities and signing mechanisms.
+| Wallet | Network Support |
+|---|---|
+| EVM Wallet | Supported EVM-compatible networks |
+| Solana Wallet | Solana |
 
-Each wallet family uses its own keypair and signing adapter. EVM wallets can operate across supported EVM-compatible networks using the same wallet identity. Solana uses its own independent wallet identity and transaction infrastructure.
+The wallet layer provides the foundation for supported onchain operations.
 
-### Supported networks
+### Security Principles
 
-| Network | Type | Chain ID |
-|---|---|---:|
-| Ethereum | EVM | 1 |
-| Base | EVM | 8453 |
-| BNB Chain | EVM | 56 |
-| Robinhood Chain | EVM | 4663 |
-| Elysium | EVM | 99901 |
-| Solana | Solana | Mainnet |
+- Private keys must never be exposed to the AI model.
+- Private keys must not be stored in public repositories.
+- Sensitive signing operations must remain server-side.
+- Wallet access must be isolated by user and agent.
+- Transaction execution must follow authorization requirements.
 
-### Transaction execution
+Wallet availability and network support depend on the corresponding integration being implemented and verified.
 
-A typical transaction flow begins with an agent instruction. The runtime interprets the requested operation, validates authorization, and routes the request to the appropriate wallet adapter. The signing service performs the authorized signing operation, submits the transaction to the selected network, and returns the execution result to the agent.
+## AI Chat and Tool Execution
 
----
+AI Chat is the interaction interface between users and their Self-Agent.
 
-## AI Chat & Tool Execution
+Users communicate with their agent through natural-language instructions. The agent interprets requests and coordinates available tools through its runtime.
 
-AI Chat is the interaction interface for communicating with a Self-Agent.
+The execution process follows these stages:
 
-<p align="center">
-  <img src="../docs/assets/selfonom-ai-chat.png" width="100%" alt="Selfonom AI chat and tool execution interface"/>
-</p>
+1. The user submits an instruction.
+2. The agent interprets the request and relevant context.
+3. The agent determines the required operation.
+4. The runtime coordinates the selected tools or services.
+5. The execution result is returned to the user.
+6. Relevant context and activity can be retained for future interactions.
 
-The agent can use available tools to perform supported operations rather than limiting interactions to text generation.
+Available tools depend on the agent configuration and enabled integrations.
 
-Tool execution can include information retrieval, repository operations, data processing, workflow coordination, and supported blockchain operations.
+## Skills and Workflows
 
-Available tools depend on the agent's configuration, integration access, and authorization.
+Skills define reusable capabilities that an agent can use to perform specific tasks.
 
----
+Workflows organize multiple operations into a defined execution sequence.
 
-## Strategies & Automation
+A workspace can organize these capabilities independently:
 
-Selfonom is designed to support agents that can coordinate repeatable workflows and scheduled tasks.
+```text
+agent-repository/
+├── skills/
+│   ├── research/
+│   ├── analysis/
+│   └── development/
+├── workflows/
+│   ├── research.yml
+│   └── automation.yml
+└── tools/
+    ├── integrations/
+    └── services/
+```
 
-<p align="center">
-  <img src="../docs/assets/selfonom-automation.png" width="100%" alt="Self-Agent strategies and automation"/>
-</p>
-
-Strategies define the logic and conditions behind an operation. Automation coordinates when and how those operations are executed.
-
-Automation must operate within configured permissions and execution limits. Sensitive operations should require the appropriate authorization.
-
----
+Actual execution depends on the tools and workflow capabilities available to the agent.
 
 ## Onchain Infrastructure
 
-Selfonom connects agent capabilities with supported blockchain infrastructure through wallet adapters and execution services.
+Selfonom is designed to connect personal AI agents with supported blockchain infrastructure.
 
-<p align="center">
-  <img src="../docs/assets/selfonom-onchain.png" width="100%" alt="Selfonom multichain infrastructure"/>
-</p>
+The onchain layer is intended to support wallet-based operations through the agent's associated wallet identities and backend execution services.
 
-The architecture separates agent reasoning from transaction signing and network communication.
+Potential operation categories include:
 
-Wallet identities are separated by chain family. Transaction requests are validated before signing, network interactions use the appropriate chain adapter, and execution results are returned to the requesting agent.
+- Reading supported onchain data
+- Checking wallet balances
+- Interacting with supported contracts
+- Preparing transactions
+- Executing authorized transactions
 
-All operations must respect user authorization and configured permissions.
-
----
+Network integrations are treated independently. A network should only be presented as supported when its integration has been implemented and verified.
 
 ## Security Architecture
 
-Security is a core requirement across agent identity, workspace access, runtime execution, and wallet infrastructure.
+Selfonom separates public workspace content from private runtime infrastructure.
 
-<p align="center">
-  <img src="../docs/assets/selfonom-security.png" width="100%" alt="Selfonom security architecture"/>
-</p>
+The GitHub repository can contain agent configuration, public documentation, skills, website source, and other non-sensitive project files.
 
-The architecture separates public workspace content from private backend resources. GitHub repositories and public websites must not contain private keys, master encryption keys, API credentials, or backend secrets.
+Private operational data must remain in protected backend infrastructure.
 
-Private wallet operations belong within protected backend services. The AI reasoning layer should never receive private signing material.
+### Security Requirements
 
-Authentication, authorization, agent ownership checks, execution isolation, secure key management, and transaction validation are essential security boundaries.
+- No private keys or API credentials in public repositories.
+- No secrets embedded in frontend bundles.
+- No private signing material exposed to AI models.
+- User and agent ownership must be verified for private operations.
+- Sensitive operations must follow authorization requirements.
+- Backend services must enforce access control independently of frontend behavior.
 
----
+### Wallet Key Protection
 
-## Deployment & Execution Lifecycle
+Wallet signing should be performed by secure backend services. Private key material must remain isolated from agent prompts, public files, browser storage, and application logs.
 
-The platform separates workspace publishing from backend agent execution.
+Encryption, access control, and key management must be enforced by the backend infrastructure.
 
-<p align="center">
-  <img src="../docs/assets/selfonom-deployment.png" width="100%" alt="Selfonom deployment architecture"/>
-</p>
+## Video Guides
 
-GitHub Pages serves the agent's public website. Persistent agent execution, private state, tool coordination, and wallet operations belong to the backend runtime.
+Practical video walkthroughs for using Selfonom will be published in this section.
 
-These are separate responsibilities and should not be treated as interchangeable.
+### Getting Started
 
----
+Creating a Self-Agent and completing the initial setup.
 
-## Design Principles
+*Video guide coming soon.*
 
-Selfonom is designed around agent ownership, independent workspaces, persistent execution, modular capabilities, separate wallet infrastructure, and secure operations.
+### GitHub Workspace
 
-Each component has a defined responsibility while remaining connected through the agent's runtime. This modular approach allows the platform to extend its capabilities without making the user's workspace, identity, and execution environment dependent on a single interface.
+Understanding the dedicated repository, agent configuration, and workspace structure.
 
----
+*Video guide coming soon.*
 
-<p align="center">
-  <strong>SELFONOM</strong>
-</p>
+### AI Chat and Agent Runtime
 
-<p align="center">
-  Your repository becomes your agent.
-</p>
+Interacting with a Self-Agent and using available runtime capabilities.
 
-<p align="center">
-  <a href="https://selfonom.com">selfonom.com</a>
-</p>
+*Video guide coming soon.*
+
+### Self-Vault
+
+Understanding wallet setup and supported onchain functionality.
+
+*Video guide coming soon.*
+
+## Getting Started
+
+The initial workflow is designed around these steps:
+
+1. Open the Selfonom platform.
+2. Connect your GitHub account.
+3. Create a Self-Agent.
+4. Set up its dedicated workspace.
+5. Configure the agent identity and available capabilities.
+6. Access the agent through its supported interface.
+
+Available onboarding steps and capabilities depend on the current platform release.
+
+## Development Principles
+
+Selfonom is built around the following architectural principles:
+
+- **Agent ownership:** Each agent has its own identity and workspace.
+- **GitHub-native organization:** Agent configuration and project files are organized through dedicated repositories.
+- **Persistent execution:** Agent operations are handled by backend runtime infrastructure.
+- **Modular capabilities:** Skills, tools, and integrations can be organized independently.
+- **Context continuity:** Memory and knowledge provide context across interactions.
+- **Security separation:** Public workspace content and private operational infrastructure remain separate.
+- **Verifiable integrations:** Network and service capabilities are only presented as supported after implementation and verification.
+
+## Website
+
+https://selfonom.com
